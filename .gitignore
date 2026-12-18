@@ -1,0 +1,24 @@
+# Raw dataset & archive files (exceed GitHub 100 MB limit; publicly hosted on Figshare DOI 10.6084/m9.figshare.1512427.v5)
+brain_tumor_data/
+codeocean_capsule/data/testing_dataset/
+*.mat
+*.zip
+
+# Large trained binary weights & cached tensor galleries (~1.1 GB; archived on Code Ocean)
+*.pth
+*.pt
+*.h5
+
+# Dashboard build artifacts, dependencies & local caches
+dashboard/.cache/
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+
+# Python / Jupyter / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env

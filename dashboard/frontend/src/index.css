@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #09090b;
+    --surface-panel: #111113;
+    --surface-tile: #161618;
+    --border-hairline: rgba(255, 255, 255, 0.085);
+    --border-tile: rgba(255, 255, 255, 0.08);
+    --accent-blue: #2563eb;
+    --accent-blue-soft: #3b82f6;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    background: linear-gradient(180deg, #0a0a0c 0%, #09090b 100%);
+    color: #f4f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-surface {
+  background-color: #111113;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-radius: 22px;
+}
+
+.glass-dock {
+  background-color: rgba(17, 17, 19, 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-tile {
+  background-color: #161618;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-lens-pill {
+  background-color: #27272a !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.welcome-grid-bg {
+  position: relative;
+  background-color: #09090b;
+  background-image:
+    radial-gradient(circle at 50% 34%, rgba(59, 130, 246, 0.11) 0%, rgba(59, 130, 246, 0.03) 34%, rgba(9, 9, 11, 0) 68%),
+    linear-gradient(180deg, #0a0a0c 0%, #09090b 100%);
+}
+
+.welcome-grid-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 68% at 50% 42%, #000 35%, transparent 100%);
+}
+
+.sweep-grid-canvas {
+  background-color: #111113;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.08) 0%, rgba(17, 17, 19, 0) 62%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Desktop large full-screen workspace lock */
+@media (min-width: 1280px) and (min-height: 820px) {
+  .desktop-app-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .desktop-scroll-pane {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Staggered welcome entrance */
+@keyframes welcomeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-stagger {
+  animation: welcomeRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Marquee infinite loop with feathered mask */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+@keyframes marqueeLoop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeLoop 18s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-stagger {
+    animation: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "dedup": {
+    "n_loaded": 3064,
+    "n_shared_hash": 0,
+    "n_removed": 0,
+    "n_clean": 3064
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_query": 613,
+      "n_gallery": 2451,
+      "epochs": 22,
+      "mAP": 0.9292042255401611,
+      "P@10": 0.9137030839920044,
+      "mAP_RF": 0.9514845013618469,
+      "cls_acc": 0.9135399673735726,
+      "rf_params": [
+        1.0,
+        1.0,
+        0.25,
+        2
+      ]
+    },
+    {
+      "fold": 2,
+      "n_query": 613,
+      "n_gallery": 2451,
+      "epochs": 11,
+      "mAP": 0.8850687146186829,
+      "P@10": 0.9109299182891846,
+      "mAP_RF": 0.9194261431694031,
+      "cls_acc": 0.9265905383360522,
+      "rf_params": [
+        1.0,
+        1.0,
+        0.25,
+        2
+      ]
+    },
+    {
+      "fold": 3,
+      "n_query": 613,
+      "n_gallery": 2451,
+      "epochs": 12,
+      "mAP": 0.9094698429107666,
+      "P@10": 0.9047307968139648,
+      "mAP_RF": 0.9427830576896667,
+      "cls_acc": 0.9151712887438825,
+      "rf_params": [
+        1.0,
+        1.0,
+        0.25,
+        2
+      ]
+    },
+    {
+      "fold": 4,
+      "n_query": 613,
+      "n_gallery": 2451,
+      "epochs": 11,
+      "mAP": 0.8854970335960388,
+      "P@10": 0.8887439966201782,
+      "mAP_RF": 0.9172652959823608,
+      "cls_acc": 0.8841761827079935,
+      "rf_params": [
+        1.0,
+        1.0,
+        0.25,
+        2
+      ]
+    },
+    {
+      "fold": 5,
+      "n_query": 612,
+      "n_gallery": 2452,
+      "epochs": 13,
+      "mAP": 0.8971572518348694,
+      "P@10": 0.9042484164237976,
+      "mAP_RF": 0.9307667016983032,
+      "cls_acc": 0.9052287581699346,
+      "rf_params": [
+        1.0,
+        1.0,
+        0.25,
+        2
+      ]
+    }
+  ],
+  "overall": {
+    "mAP": 0.9012807732734917,
+    "mAP_RF": 0.9323456746188062,
+    "P@10": 0.9044712812934003,
+    "mAP_fold_mean": 0.9012794137001038,
+    "mAP_fold_std": 0.016587590252102595,
+    "mAP_RF_fold_mean": 0.9323451399803162,
+    "mAP_RF_fold_std": 0.01320650537586065,
+    "P10_fold_mean": 0.904471242427826,
+    "P10_fold_std": 0.00865337706505151,
+    "cls_acc": 0.9089425587467362
+  },
+  "topk_confusion_pct": {
+    "Meningioma": {
+      "Meningioma": 80.92,
+      "Glioma": 11.45,
+      "Pituitary": 7.63
+    },
+    "Glioma": {
+      "Meningioma": 7.85,
+      "Glioma": 91.55,
+      "Pituitary": 0.6
+    },
+    "Pituitary": {
+      "Meningioma": 2.91,
+      "Glioma": 1.08,
+      "Pituitary": 96.01
+    }
+  },
+  "cls_confusion": {
+    "Meningioma": {
+      "Meningioma": 569,
+      "Glioma": 77,
+      "Pituitary": 62
+    },
+    "Glioma": {
+      "Meningioma": 93,
+      "Glioma": 1319,
+      "Pituitary": 14
+    },
+    "Pituitary": {
+      "Meningioma": 20,
+      "Glioma": 13,
+      "Pituitary": 897
+    }
+  },
+  "size_bin_edges_pct": [
+    0.0972747802734375,
+    0.8235931396484375,
+    1.889801025390625,
+    9.712600708007812
+  ],
+  "per_class": {
+    "Meningioma": {
+      "n_query": 708,
+      "n_patients": 82,
+      "mean_ap": 0.7884982315623491,
+      "mean_ap_rf": 0.8550149700525453,
+      "mean_p10": 0.8091807952939959,
+      "mean_p10_rf": 0.904519775850793,
+      "median_ap": 0.9182056486606598,
+      "pct_query_p10_lt_50": 16.101694915254235,
+      "pct_query_p10_eq_100": 62.28813559322034,
+      "pct_patients_meanap_lt_70": 28.04878048780488,
+      "median_tumor_area_pct": 1.5209197998046875,
+      "median_area_failed": 1.1949539184570312,
+      "median_area_success": 1.5829086303710938,
+      "ap_by_size": {
+        "Kecil": 0.7700759795664242,
+        "Sedang": 0.7643646097458001,
+        "Besar": 0.824958229388637
+      },
+      "n_by_size": {
+        "Kecil": 159,
+        "Sedang": 282,
+        "Besar": 267
+      },
+      "cls_recall": 0.8036723163841808,
+      "cls_precision": 0.8343108504398827
+    },
+    "Glioma": {
+      "n_query": 1426,
+      "n_patients": 89,
+      "mean_ap": 0.9149772363282521,
+      "mean_ap_rf": 0.9380127472429423,
+      "mean_p10": 0.9154978979425962,
+      "mean_p10_rf": 0.9577840118189597,
+      "median_ap": 0.995831698179245,
+      "pct_query_p10_lt_50": 7.924263674614306,
+      "pct_query_p10_eq_100": 84.43197755960729,
+      "pct_patients_meanap_lt_70": 17.97752808988764,
+      "median_tumor_area_pct": 1.8358230590820312,
+      "median_area_failed": 1.3355255126953125,
+      "median_area_success": 1.89971923828125,
+      "ap_by_size": {
+        "Kecil": 0.8860665479573336,
+        "Sedang": 0.9090176774804287,
+        "Besar": 0.9302657284644276
+      },
+      "n_by_size": {
+        "Kecil": 275,
+        "Sedang": 454,
+        "Besar": 697
+      },
+      "cls_recall": 0.9249649368863955,
+      "cls_precision": 0.936124911284599
+    },
+    "Pituitary": {
+      "n_query": 930,
+      "n_patients": 62,
+      "mean_ap": 0.9661397874835999,
+      "mean_ap_rf": 0.9825272802864352,
+      "mean_p10": 0.9601075272566528,
+      "mean_p10_rf": 0.9817204301876407,
+      "median_ap": 0.9981606006622314,
+      "pct_query_p10_lt_50": 3.870967741935484,
+      "pct_query_p10_eq_100": 94.08602150537635,
+      "pct_patients_meanap_lt_70": 3.225806451612903,
+      "median_tumor_area_pct": 0.666046142578125,
+      "median_area_failed": 0.6132125854492188,
+      "median_area_success": 0.6610870361328125,
+      "ap_by_size": {
+        "Kecil": 0.9684612752274185,
+        "Sedang": 0.9695045506745054,
+        "Besar": 0.9253679926981005
+      },
+      "n_by_size": {
+        "Kecil": 588,
+        "Sedang": 285,
+        "Besar": 57
+      },
+      "cls_recall": 0.964516129032258,
+      "cls_precision": 0.9218910585817061
+    }
+  }
+}

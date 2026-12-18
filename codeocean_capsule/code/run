@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -ex
+
+# Reproducible offline testing entrypoint for Code Ocean
+# (train.py bersifat opsional karena training dilakukan di Google Colab H100)
+python -u test.py "$@"
