@@ -13,6 +13,8 @@ codeocean_capsule/data/testing_dataset/
 dashboard/.cache/
 dashboard/frontend/node_modules/
 dashboard/frontend/dist/
+dashboard/frontend/public-static/
+dashboard/hf_space/
 
 # Python / Jupyter / OS artifacts
 __pycache__/

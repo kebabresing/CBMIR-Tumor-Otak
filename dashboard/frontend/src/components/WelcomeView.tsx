@@ -17,7 +17,7 @@ const MARQUEE_TEXT =
 export function BrandMark() {
   return (
     <img
-      src="/logo.webp"
+      src={`${import.meta.env.BASE_URL}logo.webp`}
       alt=""
       width={32}
       height={32}
@@ -58,7 +58,7 @@ export function WelcomeView({ health, analytics, onEnterWorkspace, onVerifyReady
           />
           <span className="tabular-nums">
             {health
-              ? `${health.model_count} Model · ${health.device === "cuda" ? health.device_name.replace("NVIDIA GeForce ", "") : "CPU"}`
+              ? `${health.model_count} Model · ${health.device === "cuda" ? health.device_name.replace("NVIDIA GeForce ", "") : health.device === "wasm/js" ? "Static Web" : "CPU"}`
               : "Menghubungkan backend..."}
           </span>
         </div>

@@ -7,7 +7,7 @@ import type {
   ScenarioName,
   SearchResponse,
 } from "@/types/api";
-import { rerankRocchio, searchBySample, searchByUpload } from "@/lib/api";
+import { IS_STATIC_MODE, rerankRocchio, searchBySample, searchByUpload } from "@/lib/api";
 import {
   AdaptiveGlassActionButton,
   AdaptiveGlassButton,
@@ -423,22 +423,30 @@ export function RetrievalWorkspace({
                     : `PID ${activeSample?.pid} · Area ${activeSample?.tumor_area_pct.toFixed(1)}%`}
                 </p>
                 <div className="mt-2 flex items-center gap-2">
-                  <AdaptiveGlassButton
-                    material="clear"
-                    size="sm"
-                    tint={0.2}
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    Ganti
-                  </AdaptiveGlassButton>
-                  {uploadedFile && (
-                    <button
-                      type="button"
-                      onClick={clearUpload}
-                      className="cursor-pointer text-xs text-zinc-400 hover:text-zinc-200"
-                    >
-                      Pakai Sampel
-                    </button>
+                  {IS_STATIC_MODE ? (
+                    <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-medium text-blue-300">
+                      Static Demo · 30 Sampel Uji (5 Fold)
+                    </span>
+                  ) : (
+                    <>
+                      <AdaptiveGlassButton
+                        material="clear"
+                        size="sm"
+                        tint={0.2}
+                        onClick={() => fileInputRef.current?.click()}
+                      >
+                        Ganti
+                      </AdaptiveGlassButton>
+                      {uploadedFile && (
+                        <button
+                          type="button"
+                          onClick={clearUpload}
+                          className="cursor-pointer text-xs text-zinc-400 hover:text-zinc-200"
+                        >
+                          Pakai Sampel
+                        </button>
+                      )}
+                    </>
                   )}
                 </div>
               </div>

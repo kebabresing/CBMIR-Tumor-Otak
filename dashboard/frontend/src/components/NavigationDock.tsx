@@ -57,7 +57,7 @@ export function NavigationDock({ activeTab, onTabChange, onGoHome, health }: Nav
             />
             <span className="tabular-nums">
               {health
-                ? `${health.device === "cuda" ? health.device_name.replace("NVIDIA GeForce ", "") : "CPU"} · ${health.model_count} Model`
+                ? `${health.device === "cuda" ? health.device_name.replace("NVIDIA GeForce ", "") : health.device === "wasm/js" ? "Static Web" : "CPU"} · ${health.model_count} Model`
                 : "Memuat..."}
             </span>
           </div>
