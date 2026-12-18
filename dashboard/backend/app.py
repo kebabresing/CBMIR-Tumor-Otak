@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 import sys
 from typing import Literal
@@ -20,7 +21,7 @@ if str(BACKEND_DIR) not in sys.path:
 from cbmir_engine import CBMIREngine
 
 PROJECT_ROOT = BACKEND_DIR.parent.parent
-FRONTEND_DIST = BACKEND_DIR.parent / "frontend" / "dist"
+FRONTEND_DIST = Path(os.environ.get("NEURORETRIEVE_FRONTEND_DIST") or (BACKEND_DIR.parent / "frontend" / "dist"))
 
 engine: CBMIREngine | None = None
 

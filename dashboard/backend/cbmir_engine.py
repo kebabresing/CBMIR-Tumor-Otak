@@ -225,12 +225,23 @@ def _format_gallery_input(raw_img: np.ndarray, scenario: str) -> np.ndarray:
 class CBMIREngine:
     def __init__(self, project_root: Path) -> None:
         self.project_root = project_root.resolve()
-        self.data_dir = self.project_root / "brain_tumor_data"
-        self.models_dir = self.project_root / "codeocean_capsule" / "data" / "saved_models"
-        self.labels_path = self.project_root / "codeocean_capsule" / "data" / "class_labels.json"
-        self.splits_path = self.project_root / "codeocean_capsule" / "data" / "fold_splits.json"
-        self.results_dir = self.project_root / "results"
-        self.cache_dir = self.project_root / "dashboard" / ".cache"
+        self.data_dir = Path(os.environ.get("NEURORETRIEVE_DATA_DIR") or (self.project_root / "brain_tumor_data"))
+        self.models_dir = Path(
+            os.environ.get("NEURORETRIEVE_MODELS_DIR")
+            or (self.project_root / "codeocean_capsule" / "data" / "saved_models")
+        )
+        self.labels_path = Path(
+            os.environ.get("NEURORETRIEVE_LABELS_PATH")
+            or (self.project_root / "codeocean_capsule" / "data" / "class_labels.json")
+        )
+        self.splits_path = Path(
+            os.environ.get("NEURORETRIEVE_SPLITS_PATH")
+            or (self.project_root / "codeocean_capsule" / "data" / "fold_splits.json")
+        )
+        self.results_dir = Path(os.environ.get("NEURORETRIEVE_RESULTS_DIR") or (self.project_root / "results"))
+        self.cache_dir = Path(
+            os.environ.get("NEURORETRIEVE_CACHE_DIR") or (self.project_root / "dashboard" / ".cache")
+        )
         self.thumbs_dir = self.cache_dir / "thumbs"
         self.full_dir = self.cache_dir / "full"
         self.embs_dir = self.cache_dir / "embs"
@@ -281,6 +292,9 @@ class CBMIREngine:
         if index_path.exists():
             data = json.loads(index_path.read_text(encoding="utf-8"))
             if isinstance(data, list) and len(data) >= 3000:
+                if not Path(data[0]["path"]).exists():
+                    for rec in data:
+                        rec["path"] = str(self.data_dir / rec["filename"])
                 self.dataset_records = data
                 return
 
