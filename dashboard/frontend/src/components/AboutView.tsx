@@ -26,11 +26,11 @@ export function AboutView({ health, analytics }: AboutViewProps) {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <AdaptiveGlassButton asChild material="clear" size="md" tint={0.2}>
             <a
-              href="https://codeocean.com/capsule/9065907/tree"
+              href="https://doi.org/10.24433/CO.9065907.v1"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Buka Kapsul Code Ocean
+              Code Ocean (DOI: 10.24433/CO.9065907.v1)
             </a>
           </AdaptiveGlassButton>
 
