@@ -1,0 +1,68 @@
+[
+  {
+    "idx": 646,
+    "filename": "647.mat",
+    "pid": "114018",
+    "label": 1,
+    "class_name": "Meningioma",
+    "tumor_area_pct": 1.565,
+    "fold": 1,
+    "thumbnail_url": "/api/thumbnails/646.webp",
+    "full_url": "/api/images/646.png"
+  },
+  {
+    "idx": 161,
+    "filename": "162.mat",
+    "pid": "113554",
+    "label": 1,
+    "class_name": "Meningioma",
+    "tumor_area_pct": 1.026,
+    "fold": 1,
+    "thumbnail_url": "/api/thumbnails/161.webp",
+    "full_url": "/api/images/161.png"
+  },
+  {
+    "idx": 2424,
+    "filename": "2425.mat",
+    "pid": "MR048621B",
+    "label": 2,
+    "class_name": "Glioma",
+    "tumor_area_pct": 3.922,
+    "fold": 1,
+    "thumbnail_url": "/api/thumbnails/2424.webp",
+    "full_url": "/api/images/2424.png"
+  },
+  {
+    "idx": 2718,
+    "filename": "2719.mat",
+    "pid": "MR039473B",
+    "label": 2,
+    "class_name": "Glioma",
+    "tumor_area_pct": 1.99,
+    "fold": 1,
+    "thumbnail_url": "/api/thumbnails/2718.webp",
+    "full_url": "/api/images/2718.png"
+  },
+  {
+    "idx": 1210,
+    "filename": "1211.mat",
+    "pid": "109471",
+    "label": 3,
+    "class_name": "Pituitary",
+    "tumor_area_pct": 1.425,
+    "fold": 1,
+    "thumbnail_url": "/api/thumbnails/1210.webp",
+    "full_url": "/api/images/1210.png"
+  },
+  {
+    "idx": 958,
+    "filename": "959.mat",
+    "pid": "109471",
+    "label": 3,
+    "class_name": "Pituitary",
+    "tumor_area_pct": 0.646,
+    "fold": 1,
+    "thumbnail_url": "/api/thumbnails/958.webp",
+    "full_url": "/api/images/958.png"
+  }
+]
